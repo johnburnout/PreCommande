@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       PréCommande
  * Description:       Sondage / précommande de vêtements et d'objets (modèles, tailles, prix, résultats, contact des participants).
- * Version:           0.3.1
+ * Version:           0.4.0
  * Requires at least: 6.0
  * Requires PHP:      8.1
  * Text Domain:       precommande

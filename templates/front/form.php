@@ -10,6 +10,7 @@
  * @var string $action
  * @var string $formAction
  * @var string $redirectTo
+ * @var int    $columns    Articles par ligne sur grand écran (0 = automatique)
  */
 defined('ABSPATH') || exit;
 
@@ -52,7 +53,7 @@ $hasPrices = (bool) array_filter(array_column($models, 'prix_max'), static fn ($
 
         <fieldset class="pc-models">
             <legend>Vos choix</legend>
-            <div class="pc-grid">
+            <div class="pc-grid<?php echo $columns ? ' pc-grid--cols' : ''; ?>"<?php if ($columns) : ?> style="--pc-cols: <?php echo (int) $columns; ?>"<?php endif; ?>>
             <?php foreach ($models as $model) : ?>
                 <div class="pc-card">
                     <?php if ($model['image']) : ?>

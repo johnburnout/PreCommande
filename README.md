@@ -1,4 +1,4 @@
-# PréCommande — plugin WordPress (v0.3.1)
+# PréCommande — plugin WordPress (v0.4.0)
 
 Sondage / précommande de vêtements ou d'objets.
 
@@ -13,12 +13,13 @@ Le plus simple : télécharger `precommande.zip` depuis la [dernière release](h
 3. Activer le plugin (les tables sont créées à l'activation).
 4. *PréCommande › Modèles* : créer les modèles (titre, description, photo = image mise en avant, prix, tailles une par ligne, case « Proposé »).
 5. Insérer le shortcode `[precommande]` dans une page. `[precommande_compteur]` affiche uniquement le compteur.
+   Attribut facultatif `colonnes` (1 à 6) : nombre d'articles par ligne sur grand écran, ex. `[precommande colonnes="3"]`. Sans cet attribut, le nombre d'articles par ligne s'adapte à la largeur. Sur smartphone, toujours un article par ligne.
 
 ## Fonctionnalités
 
 **Front**
 - Compteur du nombre de fiches saisies.
-- Formulaire : nom, prénom, e-mail (obligatoires), téléphone (facultatif).
+- Formulaire : nom, prénom, e-mail (obligatoires), téléphone (facultatif). Sur grand écran nom + prénom sur une ligne, e-mail + téléphone sur la suivante ; sur smartphone (≤ 600 px) un champ par ligne.
 - Pour chaque modèle actif : photo, description, prix (« dès … » si les tailles ont des prix différents), une quantité par taille.
 - Récapitulatif en direct : nombre d'articles et total estimé.
 - Validation (Symfony Validator), anti-doublon par e-mail, pot de miel anti-robots, nonce, redirection après envoi (PRG).

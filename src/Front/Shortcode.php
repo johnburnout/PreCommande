@@ -12,6 +12,8 @@ use PreCommande\TemplateRenderer;
 
 /**
  * [precommande] : affiche le compteur de fiches et le formulaire.
+ *   Attribut facultatif colonnes="3" : nombre d'articles par ligne sur grand écran
+ *   (sur smartphone, toujours un article par ligne).
  * [precommande_compteur] : affiche uniquement le compteur.
  */
 final class Shortcode implements HookableInterface
@@ -29,8 +31,12 @@ final class Shortcode implements HookableInterface
         add_shortcode('precommande_compteur', [$this, 'renderCounter']);
     }
 
-    public function render(): string
+    /** @param array<string,string>|string $atts */
+    public function render($atts = []): string
     {
+        $atts = shortcode_atts(['colonnes' => ''], \is_array($atts) ? $atts : [], 'precommande');
+        $columns = max(0, min(6, absint($atts['colonnes'])));
+
         wp_enqueue_style(Assets::FRONT);
         wp_enqueue_script(Assets::FRONT);
 
@@ -55,6 +61,7 @@ final class Shortcode implements HookableInterface
             'action' => admin_url('admin-post.php'),
             'formAction' => SubmissionHandler::ACTION,
             'redirectTo' => remove_query_arg(['pc_ok', 'pc_err']),
+            'columns' => $columns,
         ]);
     }
 

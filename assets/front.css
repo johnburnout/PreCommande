@@ -7,9 +7,10 @@
 .pc-notice--error { background: #fdecec; border: 1px solid #f1a9a9; }
 .pc-form fieldset { border: 1px solid var(--pc-border); border-radius: 8px; padding: 1em 1.2em; margin: 1.2em 0; }
 .pc-form legend { font-weight: 600; padding: 0 .4em; }
-.pc-identity { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 1em; }
+.pc-identity { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1em; }
 .pc-identity input { width: 100%; }
 .pc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1em; }
+.pc-grid--cols { grid-template-columns: repeat(var(--pc-cols), minmax(0, 1fr)); }
 .pc-card { border: 1px solid var(--pc-border); border-radius: 8px; padding: .8em; display: flex; flex-direction: column; }
 .pc-card__img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
 .pc-card__title { margin: .6em 0 .2em; font-size: 1.1em; }
@@ -23,3 +24,8 @@
 .pc-card__price { margin: 0 0 .3em; font-weight: 600; color: var(--pc-accent); }
 .pc-size small { color: #666; }
 .pc-summary { position: sticky; bottom: 0; display: flex; justify-content: space-between; gap: 1em; flex-wrap: wrap; padding: .8em 1.2em; background: #f1f6f3; border: 1px solid #cfe3d6; border-radius: 8px; }
+
+/* Smartphone : une saisie par ligne, un article par ligne. */
+@media (max-width: 600px) {
+    .pc-identity, .pc-grid, .pc-grid--cols { grid-template-columns: 1fr; }
+}

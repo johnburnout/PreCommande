@@ -6,7 +6,7 @@ namespace PreCommande;
 
 final class Plugin
 {
-    public const VERSION = '0.3.1';
+    public const VERSION = '0.4.0';
 
     /**
      * @param iterable<HookableInterface> $hookables
